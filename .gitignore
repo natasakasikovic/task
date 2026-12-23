@@ -22,6 +22,7 @@ out/
 .env.*
 !.env.example
 .pdf-tools/
+/data/output/results-offline.csv
 
 # OS metadata
 .DS_Store
