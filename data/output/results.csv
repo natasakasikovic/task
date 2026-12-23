@@ -1,0 +1,41 @@
+id,category,amount_eur,decision,reasoning
+1,meal,22.00,REJECTED,The receipt includes non-reimbursable alcohol.
+2,software,480.00,MANUAL_REVIEW,Verify authorization for a purchase above EUR 200.
+3,accommodation,110.00,APPROVED,Room charges of EUR 110.00 for 1 night meet the nightly limit.
+4,meal,60.00,APPROVED,Named client meal is within EUR 80.
+5,services,150.00,APPROVED,Business purchase is within the EUR 200 limit.
+6,meal,25.00,MANUAL_REVIEW,Ask the employee to document the business purpose.
+7,software,80.00,APPROVED,Business purchase is within the EUR 200 limit.
+8,meal,18.00,MANUAL_REVIEW,Check which submission of this duplicate document should be paid.
+9,meal,95.00,REJECTED,Named client meal exceeds EUR 80.
+10,equipment,90.00,REJECTED,The document shows a personal purchase.
+11,services,60.00,MANUAL_REVIEW,Ask the employee to document the business purpose.
+12,equipment,200.00,APPROVED,Business purchase is within the EUR 200 limit.
+13,transport,10.00,REJECTED,Claimed EUR 30.00 differs from the receipt total of EUR 10.00.
+14,software,49.00,APPROVED,Business purchase is within the EUR 200 limit.
+15,equipment,-20.00,MANUAL_REVIEW,Match this credit note to the original reimbursement.
+16,accommodation,115.00,APPROVED,Room charges of EUR 115.00 for 1 night meet the nightly limit.
+17,accommodation,140.00,APPROVED,Room charges of EUR 110.00 for 1 night meet the nightly limit.
+18,equipment,450.00,MANUAL_REVIEW,Verify authorization for a purchase above EUR 200.
+19,meal,24.80,APPROVED,Named client meal is within EUR 80.
+20,transport,14.00,APPROVED,Taxi ride has a documented business purpose.
+21,services,40.00,MANUAL_REVIEW,Check which submission of this duplicate document should be paid.
+22,accommodation,300.00,REJECTED,Room charges exceed EUR 120 per night.
+23,meal,18.00,MANUAL_REVIEW,Check which submission of this duplicate document should be paid.
+24,transport,9.00,APPROVED,Public transport is covered by policy.
+25,services,40.00,MANUAL_REVIEW,Check which submission of this duplicate document should be paid.
+26,services,150.00,APPROVED,Business purchase is within the EUR 200 limit.
+27,services,100.00,APPROVED,Business purchase is within the EUR 200 limit.
+28,meal,40.00,REJECTED,Business meal exceeds EUR 30.
+29,other,45.00,MANUAL_REVIEW,Ask the employee to document the business purpose.
+30,equipment,530.00,MANUAL_REVIEW,Verify authorization for a purchase above EUR 200.
+31,services,35.00,APPROVED,Business purchase is within the EUR 200 limit.
+32,transport,12.00,APPROVED,Public transport is covered by policy.
+33,transport,12.00,MANUAL_REVIEW,Verify that the receipt items and circumstances support the stated purpose.
+34,equipment,150.00,APPROVED,Business purchase is within the EUR 200 limit.
+35,software,-12.00,MANUAL_REVIEW,Match this credit note to the original reimbursement.
+36,services,120.00,APPROVED,Business purchase is within the EUR 200 limit.
+37,transport,59.90,APPROVED,Public transport is covered by policy.
+38,software,12.00,APPROVED,Business purchase is within the EUR 200 limit.
+39,transport,30.00,APPROVED,Public transport is covered by policy.
+40,meal,6.00,APPROVED,Business meal is within EUR 30.
