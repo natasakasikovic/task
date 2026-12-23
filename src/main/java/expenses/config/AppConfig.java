@@ -17,18 +17,18 @@ public class AppConfig {
     private final int retries;
 
     AppConfig(String apiKey, String model, int requestsPerMinute, int retries) {
-        if (apiKey == null || apiKey.isBlank()) {
+        if (apiKey == null || apiKey.isBlank())
             throw new ConfigurationException("GEMINI_API_KEY is required.");
-        }
-        if (model == null || !model.matches("[A-Za-z0-9._-]+")) {
+        
+        if (model == null || !model.matches("[A-Za-z0-9._-]+"))
             throw new ConfigurationException("Invalid GEMINI_MODEL.");
-        }
-        if (requestsPerMinute < 1 || requestsPerMinute > 600) {
+        
+        if (requestsPerMinute < 1 || requestsPerMinute > 600) 
             throw new ConfigurationException("REQUESTS_PER_MINUTE must be between 1 and 600");
-        }
-        if (retries < 0 || retries > 5) {
+        
+        if (retries < 0 || retries > 5) 
             throw new ConfigurationException("MAX_RETRIES must be between 0 and 5");
-        }
+        
         this.geminiApiKey = apiKey.strip();
         this.model = model;
         this.requestsPerMinute = requestsPerMinute;
