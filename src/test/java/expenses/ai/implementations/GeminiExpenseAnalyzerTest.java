@@ -34,7 +34,7 @@ class GeminiExpenseAnalyzerTest {
         assertThrows(IOException.class, () -> payload.parse("{}", 1, "Lunch"));
         assertThrows(IOException.class, () -> payload.parse(envelope("{}"), 1, "Lunch"));
         assertThrows(IOException.class, () -> payload.parse(envelope(VALID), 2, "Lunch"));
-        assertEquals("", payload.parse(envelope(VALID), 1, "Lunch").getClientName());
+        assertEquals("", payload.parse(envelope(VALID), 1, "Lunch").clientName());
     }
 
     @Test
@@ -62,8 +62,8 @@ class GeminiExpenseAnalyzerTest {
             var claim = Claim.builder().description("Lunch with Example").employee("PrivateEmployee").build();
             var receipt = new ReceiptParser().parse("Pasta 1 10.00 10.00\nTOTAL 10.00 EUR", "a.pdf");
             var result = analyzer.analyze(receipt, claim);
-            assertEquals(List.of(Category.MEAL), result.getCategories());
-            assertEquals("Example", result.getClientName());
+            assertEquals(List.of(Category.MEAL), result.categories());
+            assertEquals("Example", result.clientName());
             assertEquals(3, attempts.get());
             var request = new ObjectMapper().readTree(requests.get(0));
             assertTrue(request.at("/systemInstruction/parts/0/text").asText().contains("Extract evidence"));

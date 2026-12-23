@@ -11,7 +11,7 @@ import static expenses.enums.Decision.REJECTED;
 public final class AlcoholRule implements ExpenseRule {
     @Override
     public Optional<Verdict> evaluate(ExpenseContext context) {
-        if (context.facts().isContainsAlcohol()) {
+        if (context.facts().containsAlcohol()) {
             return Optional.of(new Verdict(REJECTED, "The receipt includes non-reimbursable alcohol."));
         }
         return Optional.empty();

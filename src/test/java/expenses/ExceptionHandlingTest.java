@@ -46,8 +46,8 @@ class ExceptionHandlingTest {
         var offline = new OfflineExpenseAnalyzer();
         var service = new ExpenseProcessingService(new ClaimReader(), new PdfReader(),
                 (receipt, claim) -> {
-                    if ("1".equals(claim.getId())) {
-                        throw new AiServiceException(claim.getId(), new IOException("Timeout"));
+                    if ("1".equals(claim.id())) {
+                        throw new AiServiceException(claim.id(), new IOException("Timeout"));
                     }
                     return offline.analyze(receipt, claim);
                 }, new PolicyEngine(PolicyConfig.load()), new ResultWriter());

@@ -24,7 +24,7 @@ public record AccommodationRule(BigDecimal night) implements ExpenseRule {
     private Verdict checkRoomCharges(ExpenseContext context) {
         var facts = context.facts();
         var receipt = context.receipt();
-        int nights = facts.getNights();
+        int nights = facts.nights();
         if (nights < 1) {
             return new Verdict(MANUAL_REVIEW, "Verify the number of nights on the hotel bill.");
         }
@@ -32,7 +32,7 @@ public record AccommodationRule(BigDecimal night) implements ExpenseRule {
         int roomLines = 0;
         BigDecimal highest = BigDecimal.ZERO;
         for (int i = 0; i < receipt.items().size(); i++) {
-            if (facts.getCategories().get(i) == Category.ACCOMMODATION) {
+            if (facts.categories().get(i) == Category.ACCOMMODATION) {
                 var price = receipt.items().get(i).amount();
                 rooms = rooms.add(price);
                 highest = highest.max(price);

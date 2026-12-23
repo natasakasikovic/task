@@ -2,27 +2,29 @@ package expenses.model;
 
 import expenses.enums.Category;
 import lombok.Builder;
-import lombok.Getter;
 
 import java.math.BigDecimal;
 import java.util.Comparator;
 import java.util.EnumMap;
-import java.util.Map;
 import java.util.List;
+import java.util.Map;
 
-@Getter
 @Builder
-public class ExtractedExpense {
-    private final List<Category> categories;
-    private final boolean containsAlcohol;
-    private final boolean personalExpense;
-    private final boolean clearBusinessPurpose;
-    private final boolean clientMeal;
-    private final String clientName;
-    private final int nights;
-    private final boolean publicTransport;
-    private final boolean taxi;
-    private final boolean conflictingEvidence;
+public record ExpenseAnalysis(
+        List<Category> categories,
+        boolean containsAlcohol,
+        boolean personalExpense,
+        boolean clearBusinessPurpose,
+        boolean clientMeal,
+        String clientName,
+        int nights,
+        boolean publicTransport,
+        boolean taxi,
+        boolean conflictingEvidence
+) {
+    public ExpenseAnalysis {
+        categories = List.copyOf(categories);
+    }
 
     public Category dominantCategory(Receipt receipt) {
         if (categories.size() != receipt.items().size()) {

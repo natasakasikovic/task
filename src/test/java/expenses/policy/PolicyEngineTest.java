@@ -4,7 +4,7 @@ import expenses.config.PolicyConfig;
 import expenses.enums.Category;
 import expenses.enums.Decision;
 import expenses.model.Claim;
-import expenses.model.ExtractedExpense;
+import expenses.model.ExpenseAnalysis;
 import expenses.model.Receipt;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -20,11 +20,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class PolicyEngineTest {
     private final PolicyEngine policy = new PolicyEngine(PolicyConfig.load());
 
-    private Decision decide(String amount, Category category, ExtractedExpense.ExtractedExpenseBuilder builder) {
+    private Decision decide(String amount, Category category, ExpenseAnalysis.ExpenseAnalysisBuilder builder) {
         var total = new BigDecimal(amount);
         var claim = Claim.builder().amountEur(total).build();
         var receipt = new Receipt("", total, List.of(new Receipt.Item("item", total)));
-        return policy.evaluate(claim, receipt, builder.categories(List.of(category)).build(), false).getDecision();
+        return policy.evaluate(claim, receipt, builder.categories(List.of(category)).build(), false).decision();
     }
 
     @Test
@@ -34,10 +34,10 @@ class PolicyEngineTest {
         var amount = new BigDecimal("15");
         var claim = Claim.builder().amountEur(amount).build();
         var receipt = new Receipt("", amount, List.of(new Receipt.Item("lunch", amount)));
-        var facts = ExtractedExpense.builder().clearBusinessPurpose(true).categories(List.of(MEAL)).build();
+        var facts = ExpenseAnalysis.builder().clearBusinessPurpose(true).categories(List.of(MEAL)).build();
 
-        assertEquals(REJECTED, custom.evaluate(claim, receipt, facts, false).getDecision());
-        assertEquals(APPROVED, policy.evaluate(claim, receipt, facts, false).getDecision());
+        assertEquals(REJECTED, custom.evaluate(claim, receipt, facts, false).decision());
+        assertEquals(APPROVED, policy.evaluate(claim, receipt, facts, false).decision());
     }
 
     @ParameterizedTest
@@ -47,12 +47,12 @@ class PolicyEngineTest {
             "120,ACCOMMODATION,APPROVED", "120.01,ACCOMMODATION,REJECTED", "1,OTHER,MANUAL_REVIEW"
     })
     void limits(String amount, Category category, Decision expected) {
-        assertEquals(expected, decide(amount, category, ExtractedExpense.builder().clearBusinessPurpose(true).nights(1)));
+        assertEquals(expected, decide(amount, category, ExpenseAnalysis.builder().clearBusinessPurpose(true).nights(1)));
     }
 
     @Test
     void clientMealRequiresNameAndRespectsCap() {
-        var meal = ExtractedExpense.builder().clientMeal(true).clearBusinessPurpose(true);
+        var meal = ExpenseAnalysis.builder().clientMeal(true).clearBusinessPurpose(true);
         assertEquals(REJECTED, decide("60", MEAL, meal));
         assertEquals(APPROVED, decide("80", MEAL, meal.clientName("Example")));
         assertEquals(REJECTED, decide("80.01", MEAL, meal));
@@ -61,9 +61,9 @@ class PolicyEngineTest {
 
     @Test
     void publicTransportAndTaxiHaveDifferentRequirements() {
-        assertEquals(APPROVED, decide("20", TRANSPORT, ExtractedExpense.builder().publicTransport(true)));
-        assertEquals(MANUAL_REVIEW, decide("20", TRANSPORT, ExtractedExpense.builder().taxi(true)));
-        assertEquals(REJECTED, decide("20", TRANSPORT, ExtractedExpense.builder().taxi(true).personalExpense(true)));
+        assertEquals(APPROVED, decide("20", TRANSPORT, ExpenseAnalysis.builder().publicTransport(true)));
+        assertEquals(MANUAL_REVIEW, decide("20", TRANSPORT, ExpenseAnalysis.builder().taxi(true)));
+        assertEquals(REJECTED, decide("20", TRANSPORT, ExpenseAnalysis.builder().taxi(true).personalExpense(true)));
     }
 
     @Test
@@ -71,7 +71,7 @@ class PolicyEngineTest {
         var receipt = new Receipt("", new BigDecimal("110"), List.of(
                 new Receipt.Item("a", new BigDecimal("30")), new Receipt.Item("b", new BigDecimal("30")),
                 new Receipt.Item("c", new BigDecimal("50"))));
-        var facts = ExtractedExpense.builder().categories(List.of(SERVICES, SERVICES, EQUIPMENT)).build();
+        var facts = ExpenseAnalysis.builder().categories(List.of(SERVICES, SERVICES, EQUIPMENT)).build();
         assertEquals(SERVICES, facts.dominantCategory(receipt));
     }
 }

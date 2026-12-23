@@ -20,11 +20,11 @@ public class ResultWriter {
             csv.printRecord("id", "category", "amount_eur", "decision", "reasoning");
             for (var result : results) {
                 csv.printRecord(
-                        result.getId(),
-                        result.getCategory().name().toLowerCase(Locale.ROOT),
-                        result.getAmountEur().setScale(2, RoundingMode.HALF_UP).toPlainString(),
-                        result.getDecision(),
-                        result.getReasoning()
+                        result.id(),
+                        result.category().name().toLowerCase(Locale.ROOT),
+                        result.amountEur().setScale(2, RoundingMode.HALF_UP).toPlainString(),
+                        result.decision(),
+                        result.reasoning()
                 );
             }
         } catch (IOException e) {

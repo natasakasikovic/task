@@ -12,7 +12,7 @@ import static expenses.enums.Decision.APPROVED;
 public final class PublicTransportRule implements ExpenseRule {
     @Override
     public Optional<Verdict> evaluate(ExpenseContext context) {
-        if (context.category() == Category.TRANSPORT && context.facts().isPublicTransport() && !context.facts().isTaxi()) {
+        if (context.category() == Category.TRANSPORT && context.facts().publicTransport() && !context.facts().taxi()) {
             return Optional.of(new Verdict(APPROVED, "Public transport is covered by policy."));
         }
         return Optional.empty();

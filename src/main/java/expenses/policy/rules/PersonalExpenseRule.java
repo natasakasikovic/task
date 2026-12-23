@@ -11,7 +11,7 @@ import static expenses.enums.Decision.REJECTED;
 public final class PersonalExpenseRule implements ExpenseRule {
     @Override
     public Optional<Verdict> evaluate(ExpenseContext context) {
-        if (context.facts().isPersonalExpense()) {
+        if (context.facts().personalExpense()) {
             return Optional.of(new Verdict(REJECTED, "The document shows a personal purchase."));
         }
         return Optional.empty();

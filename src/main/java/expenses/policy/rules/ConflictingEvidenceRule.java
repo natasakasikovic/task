@@ -11,7 +11,7 @@ import static expenses.enums.Decision.MANUAL_REVIEW;
 public final class ConflictingEvidenceRule implements ExpenseRule {
     @Override
     public Optional<Verdict> evaluate(ExpenseContext context) {
-        if (context.facts().isConflictingEvidence()) {
+        if (context.facts().conflictingEvidence()) {
             return Optional.of(new Verdict(MANUAL_REVIEW, "Verify that the receipt items and circumstances support the stated purpose."));
         }
         return Optional.empty();

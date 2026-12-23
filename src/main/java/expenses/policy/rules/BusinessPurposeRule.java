@@ -11,7 +11,7 @@ import static expenses.enums.Decision.MANUAL_REVIEW;
 public final class BusinessPurposeRule implements ExpenseRule {
     @Override
     public Optional<Verdict> evaluate(ExpenseContext context) {
-        if (!context.facts().isClearBusinessPurpose()) {
+        if (!context.facts().clearBusinessPurpose()) {
             return Optional.of(new Verdict(MANUAL_REVIEW, "Ask the employee to document the business purpose."));
         }
         return Optional.empty();

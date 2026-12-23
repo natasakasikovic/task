@@ -3,7 +3,7 @@ package expenses.ai.implementations;
 import expenses.ai.interfaces.ExpenseAnalyzer;
 import expenses.exceptions.AiServiceException;
 import expenses.model.Claim;
-import expenses.model.ExtractedExpense;
+import expenses.model.ExpenseAnalysis;
 import expenses.model.Receipt;
 
 import java.io.IOException;
@@ -21,13 +21,13 @@ public final class GeminiExpenseAnalyzer implements ExpenseAnalyzer {
     }
 
     @Override
-    public ExtractedExpense analyze(Receipt receipt, Claim claim) throws InterruptedException {
+    public ExpenseAnalysis analyze(Receipt receipt, Claim claim) throws InterruptedException {
         try {
-            String description = claim.getDescription();
+            String description = claim.description();
             String body = payload.request(receipt, description);
             return client.generate(body, response -> payload.parse(response, receipt.items().size(), description));
         } catch (IOException e) {
-            throw new AiServiceException(claim.getId(), e);
+            throw new AiServiceException(claim.id(), e);
         }
     }
 }

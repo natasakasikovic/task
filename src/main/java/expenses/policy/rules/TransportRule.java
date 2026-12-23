@@ -16,7 +16,7 @@ public final class TransportRule implements ExpenseRule {
         if (context.category() != Category.TRANSPORT) {
             return Optional.empty();
         }
-        return Optional.of(context.facts().isTaxi()
+        return Optional.of(context.facts().taxi()
                 ? new Verdict(APPROVED, "Taxi ride has a documented business purpose.")
                 : new Verdict(MANUAL_REVIEW, "Verify the transport type and route."));
     }

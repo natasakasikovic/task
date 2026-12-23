@@ -34,7 +34,7 @@ public class ExpenseProcessingService {
         for (Claim claim : claims) {
             var result = processClaim(claim, batch);
             results.add(result);
-            System.out.printf("[%d/%d] Claim %s: %s%n", results.size(), claims.size(), claim.getId(), result.getDecision());
+            System.out.printf("[%d/%d] Claim %s: %s%n", results.size(), claims.size(), claim.id(), result.decision());
         }
         resultWriter.write(outputFile, results);
     }
@@ -60,6 +60,6 @@ public class ExpenseProcessingService {
     }
 
     private ExpenseResult review(Claim claim, BigDecimal total, String reason) {
-        return new ExpenseResult(claim.getId(), Category.OTHER, total, Decision.MANUAL_REVIEW, reason);
+        return new ExpenseResult(claim.id(), Category.OTHER, total, Decision.MANUAL_REVIEW, reason);
     }
 }

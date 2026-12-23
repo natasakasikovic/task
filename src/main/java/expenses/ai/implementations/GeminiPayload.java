@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.fasterxml.jackson.databind.MapperFeature;
 import expenses.enums.Category;
 import expenses.exceptions.ConfigurationException;
-import expenses.model.ExtractedExpense;
+import expenses.model.ExpenseAnalysis;
 import expenses.model.Receipt;
 
 import java.io.IOException;
@@ -66,7 +66,7 @@ final class GeminiPayload {
                             boolean clearBusinessPurpose, boolean clientMeal, boolean publicTransport,
                             boolean taxi, boolean conflictingEvidence, String clientName, int nights) {}
 
-    ExtractedExpense parse(String body, int count, String description) throws IOException {
+    ExpenseAnalysis parse(String body, int count, String description) throws IOException {
         JsonNode root = JSON.readTree(body);
         String text = root.at("/candidates/0/content/parts/0/text").asText("");
         var facts = JSON.readValue(text, Response.class);
@@ -75,8 +75,8 @@ final class GeminiPayload {
             throw new IOException("Inconsistent Gemini response");
         }
         String name = facts.clientName().strip();
-        return ExtractedExpense.builder()
-                .categories(List.copyOf(facts.categories()))
+        return ExpenseAnalysis.builder()
+                .categories(facts.categories())
                 .containsAlcohol(facts.containsAlcohol())
                 .personalExpense(facts.personalExpense())
                 .clearBusinessPurpose(facts.clearBusinessPurpose())

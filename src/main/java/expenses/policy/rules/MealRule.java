@@ -18,11 +18,11 @@ public record MealRule(PolicyConfig limits) implements ExpenseRule {
             return Optional.empty();
         }
         var facts = context.facts();
-        if (facts.isClientMeal() && (facts.getClientName() == null || facts.getClientName().isBlank())) {
+        if (facts.clientMeal() && (facts.clientName() == null || facts.clientName().isBlank())) {
             return Optional.of(new Verdict(REJECTED, "Client meal requires a named client."));
         }
-        var cap = facts.isClientMeal() ? limits.clientMeal() : limits.meal();
-        String label = facts.isClientMeal() ? "Named client meal" : "Business meal";
+        var cap = facts.clientMeal() ? limits.clientMeal() : limits.meal();
+        String label = facts.clientMeal() ? "Named client meal" : "Business meal";
         return Optional.of(context.amount().compareTo(cap) > 0
                 ? new Verdict(REJECTED, label + " exceeds EUR " + cap + ".")
                 : new Verdict(APPROVED, label + " is within EUR " + cap + "."));

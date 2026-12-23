@@ -19,16 +19,16 @@ final class ReceiptBatch {
     ReceiptBatch(List<Claim> claims, Path directory, ReceiptReader reader) {
         for (Claim claim : claims) {
             try {
-                Receipt receipt = byFilename.computeIfAbsent(claim.getDocument(), file -> reader.read(directory, file));
+                Receipt receipt = byFilename.computeIfAbsent(claim.document(), file -> reader.read(directory, file));
                 submissions.merge(receipt.text(), 1, Integer::sum);
             } catch (DocumentReadException e) {
-                System.err.println("Claim " + claim.getId() + ": " + e.getMessage());
+                System.err.println("Claim " + claim.id() + ": " + e.getMessage());
             }
         }
     }
 
     Optional<Receipt> find(Claim claim) {
-        return Optional.ofNullable(byFilename.get(claim.getDocument()));
+        return Optional.ofNullable(byFilename.get(claim.document()));
     }
 
     boolean isDuplicate(Receipt receipt) {
