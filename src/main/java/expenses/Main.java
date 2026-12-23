@@ -47,7 +47,7 @@ public class Main {
     }
 
     private static ExpenseAnalyzer gemini() {
-        var config = new AppConfig();
+        var config = AppConfig.load();
         return new GeminiExpenseAnalyzer(config.getGeminiApiKey(), config.getModel(),
                 config.getRequestsPerMinute(), config.getRetries());
     }
