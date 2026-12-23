@@ -1,0 +1,28 @@
+# Java and Maven
+target/
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+dependency-reduced-pom.xml
+
+# IntelliJ IDEA, Eclipse and VS Code
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.classpath
+.project
+.settings/
+.vscode/
+
+# Local configuration and tools
+.env
+.env.*
+!.env.example
+.pdf-tools/
+
+# OS metadata
+.DS_Store
+Thumbs.db
